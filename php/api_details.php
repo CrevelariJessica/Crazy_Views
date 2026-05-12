@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: application/json');
 
-require_once '../config/config.php';
+require_once 'config/config.php';
 $conn = new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME, DB_PORT);
 
 $id_titulo = isset($_GET['id']) ? (int)$_GET['id'] : 0;

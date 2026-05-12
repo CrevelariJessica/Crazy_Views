@@ -223,7 +223,8 @@ function duringDrag(e) {
     const deltaX = e.clientX - readerState.lastX;
     const deltaY = e.clientY - readerState.lastY;
 
-    // Se a distância total percorrida for maior que 5 pixels, considera que houve arraste
+    // SENSIBILIDADE: Se moveu mais de 5 pixels em qualquer direção, 
+    // marca dragMoved como TRUE para bloquear o clique de avançar página.
     if (Math.abs(deltaX) > 5 || Math.abs(deltaY) > 5) {
         readerState.dragMoved = true;
     }
@@ -231,9 +232,9 @@ function duringDrag(e) {
     const imagemElement = document.getElementById('page-image');
     
     // Obtém a posição atual (offset, se estiver usando transform: translate)
-    // Se você estiver usando background-position ou transform, use a propriedade correta
+    // Se estiver usando background-position ou transform, use a propriedade correta
     
-    // Neste caso, vamos usar a propriedade 'left' e 'top' e ajustá-las via CSS
+    // Neste caso, vou usar a propriedade 'left' e 'top' e ajustá-las via CSS
     let currentX = parseFloat(imagemElement.dataset.offsetX || 0);
     let currentY = parseFloat(imagemElement.dataset.offsetY || 0);
     
@@ -241,7 +242,7 @@ function duringDrag(e) {
     let newY = currentY + deltaY;
 
     // Aplica a nova posição via CSS transform: translate (mantém o zoom 'scale' intacto)
-    // Usamos um único 'transform' para evitar conflito com 'scale'
+    // Usei um único 'transform' para evitar conflito com 'scale'
     imagemElement.style.transform = `scale(${readerState.zoomLevel / 100}) translate(${newX}px, ${newY}px)`;
 
     // Salva as novas coordenadas de offset para o próximo frame
@@ -254,6 +255,7 @@ function duringDrag(e) {
 }
 
 function endDrag(e) {
+    // Retorna falso se não estava arrastando
     if (!readerState.isDragging) return;
 
     readerState.isDragging = false;
@@ -318,7 +320,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('mousemove', duringDrag);
 
     // MOUSE OUT/LEAVE (GLOBAL): Finaliza arraste se o mouse sair da janela
-    document.addEventListener('mouseleave', endDrag);
+    document.addEventListener('mouseleave', (e) => {
+        readerState.isDragging = false; // Garante que pare o arraste se o mouse fugir da tela
+    });
 
     // --- 5. NAVEGAÇÃO POR TECLAS (LOGICAMENTE DENTRO DO KEYDOWN) ---
     document.addEventListener('keydown', (e) => {

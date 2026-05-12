@@ -41,16 +41,22 @@ $sql_titulo = "INSERT INTO titulos (titulo, original, lancamento, id_editora, id
                VALUES ('$titulo', '$original', $ano_lancamento, $id_editora, $id_genero)";
 
 if ($conn->query($sql_titulo) === TRUE) {
-    $id_novo_titulo = $conn->insert_id; // ID do título recém-criado
+    $id_novo_titulo = $conn->insert_id; 
     
-    //leva para o template do titulo recem criado    
-    // Limpa os resultados do multi_query antes de continuar (necessário)
-    while($conn->more_results() && $conn->next_result()) {}
-    // Redireciona para a página desejada ou exibe uma mensagem de sucesso
-    header("Location: ../view/templateUpdate.html?id=" . $id_novo_titulo . "&novo=1");
+    // Em vez de header Location, envia uma resposta JSON
+    header('Content-Type: application/json');
+    echo json_encode([
+        "success" => true,
+        "id" => $id_novo_titulo
+    ]);
     exit();
 } else {
-    echo "Erro ao inserir Título: " . $conn->error;
+    header('Content-Type: application/json');
+    echo json_encode([
+        "success" => false,
+        "error" => $conn->error
+    ]);
+    exit();
 }
 //------------------------------------------------------------------------------
 // FECHAR CONEXÃO

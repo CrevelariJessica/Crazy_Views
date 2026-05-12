@@ -19,7 +19,7 @@ function retornar_erro($msg, $conn = null){
     exit();
 }
 //------------------------------------------------------------------------------
-require_once '../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 $conn = new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME, DB_PORT);
 
 if($conn->connect_error){
@@ -125,7 +125,7 @@ try {
 
     // DELETAR PASTA E CONTEÚDO NO SERVIDOR
     // Define o caminho base dos arquivos
-    $DIR_BASE = $_SERVER['DOCUMENT_ROOT'] . '/hq_app/files/';
+    $DIR_BASE = $_SERVER['DOCUMENT_ROOT'] . 'files/';
 
     // Monta o caminho completo da pasta da edição
     $pasta_edicao_completa = $DIR_BASE . $pasta_titulo . DIRECTORY_SEPARATOR . 'edicao_' . $numero_edicao;

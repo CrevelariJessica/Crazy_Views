@@ -62,7 +62,7 @@ async function deleteEdition(editionId) {
 
     try {
         
-        const response = await fetch('../php/api_delete_edition.php', {
+        const response = await fetch('php/api_delete_edition.php', {
             method: 'POST',
             body: formData 
         });
@@ -93,7 +93,7 @@ async function updateEditionData(editionId, novoNumero, novaDataBD) {
     
     let data;
     try {
-        const response = await fetch('../php/api_update_edition.php', {
+        const response = await fetch('php/api_update_edition.php', {
             method: 'POST',
             body: formData
         });
@@ -166,7 +166,7 @@ $(document).ready(function() {
     function loadPageData(id) {
         $('#erro_inicial').hide();
         $.ajax({
-            url: '../php/api_details.php', 
+            url: 'php/api_details.php', 
             type: 'GET',
             data: { id: id },
             dataType: 'json',

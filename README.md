@@ -1,7 +1,43 @@
-CRAZY VIEWS - Sistema de Gerenciamento de HQ
+# CRAZY VIEWS
+Sistema web para gerenciamento e leitura de HQs digitais (CBR, CBZ, PDF e imagens),
+com organização por títulos e edições, leitor integrado e painel de controle.
 
-# CONFIGURAÇÃO DO AMBIENTE E BANCO DE DADOS
+**Tecnologias:** PHP • MySQL • Docker • JavaScript • SCSS  
+**Arquitetura:** Single-user • Monolítica organizada
 
+
+## Principais Funcionalidades
+- Upload e gerenciamento de HQs em múltiplos formatos
+- Extração automática de páginas (ZIP, RAR e PDF)
+- Leitor de HQ com modos de leitura e zoom
+- Sistema de favoritos e filtros avançados
+- Dark Mode / Light Mode persistente
+- Banco de dados automatizado com Docker
+
+## Screenshots
+### Tela Inicial
+![Tela inicial do Crazy Views](screenshots/home.png)
+
+### Página de Envio de Título
+![Formulário para cadastro de novos títulos](screenshots/upload.png)
+
+### Página do Título Enviada
+![Página dedicada ao título enviado](screenshots/page_title.png)
+
+### Leitor de HQ
+![Leitor de HQ com modo página](screenshots/leitor.png)
+
+## Instalação Rápida (Docker)
+
+```bash
+docker-compose up -d
+```
+
+Após a inicialização, acesse no navegador:
+http://localhost
+
+
+# Configuração do Ambiente e Banco de Dados
 ## Requisito de Execução:
 	Para executar o projeto, é necessário ter o Docker e Docker Compose instalados no ambiente (Windows, Mac ou Linux).
 
@@ -15,11 +51,11 @@ CRAZY VIEWS - Sistema de Gerenciamento de HQ
 	Ação Necessária: Nenhuma alteração manual é necessária neste arquivo. A conexão será estabelecida automaticamente assim que os contêineres do Docker estiverem rodando.
 
 ## Comando de Inicialização:
-### Iniciar com Docker: 
+    - Iniciar com Docker: 
 	Para iniciar o projeto, se deve apenas abrir o terminal na pasta raiz e executar o comando:
       	> `docker-compose up -d`
 
-### Método Alternativo (Execução via XAMPP/Local):
+    - Método Alternativo (Execução via XAMPP/Local):
 	É possível rodar o projeto em um ambiente XAMPP/MAMP/WAMP, mas requer passos manuais:
         	1.  Copie os arquivos para o diretório `htdocs` (ou similar).
        		2.  Adicione manualmente o banco de dados `hq_data`. O arquivo 'hq_data.sql' com a estrutura e os dados do banco está anexado à entrega e deve ser IMPORTADO antes da execução do sistema.
@@ -27,7 +63,7 @@ CRAZY VIEWS - Sistema de Gerenciamento de HQ
         	4.  Se o XAMPP não estiver usando a porta e credenciais padrão, deverá editar o arquivo `config.php` com suas credenciais locais (`localhost`, porta, usuário, senha).
 
 
-# INFORMAÇÕES ESPECIFICAS
+# Informações Especificas
 ## Extensões/Bibliotecas de Terceiros Necessárias (Instalação Obrigatória):
 
 As seguintes extensões PHP e bibliotecas externas são obrigatórias para que o sistema de extração/conversão de arquivos funcione:
@@ -54,85 +90,50 @@ As seguintes extensões PHP e bibliotecas externas são obrigatórias para que o
 - Documentos: `.pdf`
 
 
-# SOBRE O SISTEMA
+# Sobre o Sistema
 ## Arquitetura de Usuário (Importante):
     - O sistema é projetado para uso por um único usuário administrador. Não há funcionalidades de cadastro ou login de múltiplos usuários.
     - Usuário Padrão Único: O sistema opera com um usuário padrão fixo (ID 1, ou similar) que não deve ser alterado ou deletado do banco de dados.
     - Justificativa: Essa arquitetura de usuário único foi adotada para simplificar a lógica de controle de acesso e evitar problemas de duplicação ou conflito de dados (como Favoritos e histórico de informações) que poderiam ocorrer em um ambiente multiusuário.
 
-## Funções:
-1- Enviar Título com informações:
-	- Título Local
-	- Título Original
-	- Ano de lançamento
-	- Gênero
-	- Editora
 
-2- Cada título possui página unica dedicada.
+## Funcionalidades do Sistema
 
-3- Adicionar nova edição com informações:
-	- Numero da Edição
-	- Data da Edição
-	- Unico Seletor de Arquivo, na qual reconhece qual é o formato enviado para fazer a extração/conversão das imagens.
+### Gerenciamento de Títulos e Edições
+1. Enviar Título com informações:
+   - Título Local
+   - Título Original
+   - Ano de lançamento
+   - Gênero
+   - Editora
 
-4- Leitor de páginas com funções:
-	- Modo Vertical/ Modo Avançar página
-	- Zoom +, -, 100%
-	- Mostra número da página atual
+2. Cada título possui página única dedicada.
 
-5- Sistema de alterar informações:
-	- EDIÇÕES: Mudar número da edição; mudar data de lançamento da edição.
-	- TÍTULOS:
+3. Adicionar nova edição com:
+   - Número da edição
+   - Data de lançamento
+   - Upload inteligente de arquivos (formato detectado automaticamente)
 
-6- Sistema de Delete:
-	- EDIÇÕES:
-		- Pode ser deletado 1 por vez.
-		- Ordem do script para delete: páginas -> edição -> apagar pastas e arquivos.
+### Leitor de HQ
+- Modo vertical ou página a página
+- Avançar / retroceder páginas
+- Zoom +, -, 100%
+- Indicador de página atual
 
-	- TÍTULOS:
-		- Pode ser deletado 1 por vez.
-		- Ordem do script de dados para delete: remover do favoritos -> todas as páginas de todas as edições -> todas as edições -> título -> apagar pastas e arquivos.
+### Favoritos, Filtros e Visualização
+- Sistema de favoritos
+- Filtros avançados de pesquisa
+- Filtro A–Z / 0–9
+- Estatísticas gerais do sistema
 
-7- Visualização de Informações Gerais:
-	- Mostra:
-		- Títulos totais cadastrados
-		- Títulos totais favoritados
-		- Edições totais cadastrados
+## Decisões Técnicas
 
-8- Pesquisa de Título com opções de filtro:
-	- Nome Localizado
-	- Nome Original
-	- Data Lançamento do título
-	- Editora
-	- Gênero
-	- Quantidade de páginas (0-30, 31-60, 61-99, 100+)
-	- Se esta no favoritos
-	- Possui edições cadastradas? (check sim/não)
+- Utilização de Docker e Docker Compose para padronizar o ambiente de execução
+- Arquitetura single-user adotada para simplificar controle de dados e evitar inconsistências
+- Refatoração de CSS único para SCSS modularizado visando melhor manutenção e escalabilidade
+- Extração automática de páginas baseada no formato do arquivo enviado
 
-9- Sistema de Favoritos
-	- Qualquer Título enviado pode ser adicionado/removido dos Favoritos
-	- Título marcados como favoritos aparece uma cópia de acesso em página dedicada.
-
-10 - Filtro de Título Localizado por seção A-Z, 0-9. (todos os títulos)
-
-11- Opção para 'MOSTRAR MAIS':
-	- Edições: é mostrado por padrão 10 edições, podendo carregar mais 10 por vez.
-	- Títulos enviados: é mostrado 20 por padrão, podendo carregar mais 20 por vez.
-	- Pesquisa por filtro: é mostrado 40 por padrão, podendo carregar mais 40 por vez.
-
- 12- Voltar para o topo da página rolagem suave:
-	- Página index: clicar em início
-	- Página Favoritos: clicar em Favoritos
-	- Página Títulos Enviados: clicar em Títulos Enviados
-	- Página Enviar Título: clicar em Enviar Título
-	- Página título dedicado: clicar em imagem da Logo Crazy Views
-
-13. Sistema de Dark Mode / Light Mode:
-	- Funcionalidade: O usuário pode alternar entre o tema escuro (Dark Mode) e o tema claro (Light Mode) através de um botão com ícone de Sol/Lua, localizado no cabeçalho superior.
-	- Persistência: O sistema salva a preferência do usuário (Dark/Light) no `localStorage` do navegador, garantindo que o modo seja mantido ao recarregar a página ou navegar entre as diferentes telas do sistema.
-
-
-# PERSONALIZAÇÃO
+# Personalização
 1- Capa dos Títulos:
 	- Pega a primeira imagem da primeira edição encontrada na lista.
 
@@ -151,7 +152,7 @@ As seguintes extensões PHP e bibliotecas externas são obrigatórias para que o
 	Alternância: O sistema utiliza variáveis CSS (`var(--...)`) para alternar as cores primárias/secundárias (Azul/Laranja) com cores neutras no modo escuro, garantindo uma transição suave entre os temas.
 
 
-# PÁGINAS
+# Páginas
 
 1- Index
 2- Favoritos

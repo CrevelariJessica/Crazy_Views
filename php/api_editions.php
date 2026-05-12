@@ -1,6 +1,10 @@
 <?php
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 header('Content-Type: application/json');
-ini_set('display_errors', 0);
 
 //variavel para guardar respostas
 $response=[
@@ -15,7 +19,7 @@ function retornar_erro($msg){
     exit();
 }
 //conexão-----------------------------------------------------------------------
-require_once '../config/config.php';
+require_once __DIR__ . '/../config/config.php';
 $conn = new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME, DB_PORT);
 if($conn->error){
     retornar_erro("A conexão com o banco de dados falhou: " . $conn->connect_error);

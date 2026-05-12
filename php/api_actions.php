@@ -127,7 +127,7 @@ $id_usuario = ID_USUARIO_PADRAO; // Assume que o ID_USUARIO_PADRAO está definid
 switch ($action) {
     
     // =========================================================================
-    // NOVO CASE: BUSCAR DADOS DO TÍTULO PARA EDIÇÃO
+    // CASE: BUSCAR DADOS DO TÍTULO PARA EDIÇÃO
     case 'get_titulo_data':
         if ($id_titulo === null || $id_titulo <= 0) {
             retornar_erro('ID do título inválido para busca.', $conn);
@@ -292,9 +292,14 @@ switch ($action) {
         break;
 
     // =========================================================================
-    // NOVO CASE: ATUALIZAR INFORMAÇÕES DO TÍTULO (E RENOMEAR PASTA, se necessário)
+    // CASE: ATUALIZAR INFORMAÇÕES DO TÍTULO (E RENOMEAR PASTA, se necessário)
     case 'update_titulo':
+        // Tenta pegar o ID de dentro do $data caso não tenha sido pego no topo
         if ($id_titulo === null || $id_titulo <= 0) {
+            $id_titulo = isset($data['id_titulo']) ? (int)$data['id_titulo'] : 0;
+        }
+
+        if ($id_titulo <= 0) {
             retornar_erro('ID do título inválido para atualização.', $conn);
         }
 
@@ -306,7 +311,7 @@ switch ($action) {
         $genero_nome = $data['genero'] ?? null;
 
         if (empty($novo_titulo_local) || empty($editora_nome) || empty($genero_nome)) {
-            retornar_erro('Dados de atualização incompletos ou inválidos (Título, Editora ou Gênero).', $conn);
+            retornar_erro('Dados de atualização incompletos (Título, Editora ou Gênero).', $conn);
         }
 
         // Sanitização

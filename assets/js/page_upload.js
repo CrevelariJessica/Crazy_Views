@@ -1,16 +1,18 @@
-function validateYear() {
+// 1. Expondo as funções para o escopo Global (essencial para o SPA)
+window.validateYear = function() {
     const inputYear = document.getElementById('txt_ReleaseYe');
     const messageErro = document.getElementById('ErrorMensageYearRelease');
     
-    //Limpar erros anteriores---------------------------------------------------
+    if (!inputYear || !messageErro) return true;
+
     inputYear.classList.remove('style_error');
     messageErro.style.display = 'none';
     messageErro.textContent = '';
-    //--------------------------------------------------------------------------
+
     const yearEntered = parseInt(inputYear.value);
     const MINIMUM = 1920;
     const MAXIMUM = new Date().getFullYear();
-    //verifica se o ano esta vazio/inválido-------------------------------------
+
     if(isNaN(yearEntered) || inputYear.value.trim() === ''){
         inputYear.classList.add('style_error');
         messageErro.textContent = `O campo não pode estar vazio.`;
@@ -18,74 +20,60 @@ function validateYear() {
         inputYear.focus();
         return false;
     }
-    // validação de limite------------------------------------------------------
+
     if (yearEntered < MINIMUM || yearEntered > MAXIMUM){
-        //borda vermelha
         inputYear.classList.add('style_error');
-        
-        //mensagem vermelha
         messageErro.textContent = `Ano de lançamento inválido.`;
         messageErro.style.display = 'block';
-        
         inputYear.focus();
         return false;
     }
-    // retorno sucesso ---------------------------------------------------------
     return true;
 }
-//------------------------------------------------------------------------------
-function maskNunberOnly(input, maxLength){
+
+window.maskNunberOnly = function(input, maxLength){
     let value = input.value;
-    
     value = value.replace(/\D/g, ''); 
-    
     if (value.length > maxLength){
         value = value.substring(0, maxLength);        
     }
-    
     input.value = value;
 }
-//------------------------------------------------------------------------------
-function validateinitialUploadForm() {
-    const yearOk = validateYear();
-    return yearOk;
+
+window.validateinitialUploadForm = function() {
+    return window.validateYear();
 }
-//------------------------------------------------------------------------------
-document.addEventListener('DOMContentLoaded', function() {
-        // Fecha TODAS as mensagens (as DIVs contêiner) ---
-        function closeAllHelpMessages() {
-            // Seleciona TODAS as DIVs que precisam ser escondidas
-            const allContainers = document.querySelectorAll('.id_Cont_Help');
-            
-            allContainers.forEach(function(container) {
-                // Remove a classe 'show-help' de todas as DIVs
-                container.classList.remove('show-help');
-            });
-        }
-        
-        // O Ouvinte de Clique ---
-        const botoesAjuda = document.querySelectorAll('.btn-help');
 
-        botoesAjuda.forEach(function(botao) {
-            botao.addEventListener('click', function() {
+// Função para inicializar os cliques de ajuda (chamada pelo upload.js)
+//window.initHelpButtons = function() {
+//    const closeAllHelpMessages = () => {
+//        document.querySelectorAll('.id_Cont_Help').forEach(container => {
+//            container.classList.remove('show-help');
+//        });
+//    }
+//    
+//    const botoesAjuda = document.querySelectorAll('.btn-help');
+//    botoesAjuda.forEach(botao => {
+//        // Remove ouvintes antigos para não duplicar cliques no SPA
+//        botao.replaceWith(botao.cloneNode(true));
+//    });
+//
+//    // Re-seleciona após o clone para adicionar o evento limpo
+//    document.querySelectorAll('.btn-help').forEach(botao => {
+//        botao.addEventListener('click', function() {
+//            const targetId = botao.getAttribute('data-target-id');
+//            const spanAlvo = document.getElementById(targetId);
+//            const contemMensagem = spanAlvo ? spanAlvo.closest('.id_Cont_Help') : null;
+//
+//            const isCurrentlyVisible = contemMensagem && contemMensagem.classList.contains('show-help');
+//
+//            closeAllHelpMessages();
+//
+//            if (!isCurrentlyVisible && contemMensagem) {
+//                contemMensagem.classList.add('show-help');
+//            }
+//        });
+//    });
+//}
 
-                // 1. Pega o ID do SPAN alvo
-                const targetId = botao.getAttribute('data-target-id');
-                const spanAlvo = document.getElementById(targetId);
-
-                // 2. Encontra a DIV Contêiner (o elemento que tem a classe id_Cont_Help)
-                const contemMensagem = spanAlvo.closest('.id_Cont_Help'); 
-
-                // 3. Verifica se o contêiner JÁ está visível
-                const isCurrentlyVisible = contemMensagem && contemMensagem.classList.contains('show-help');
-
-                // 4. Fecha TODAS as mensagens abertas (Accordion)
-                closeAllHelpMessages();
-
-                // 5. Se a mensagem NÃO estava visível antes de fechar tudo, mostra o contêiner alvo
-                if (!isCurrentlyVisible && contemMensagem) {
-                    contemMensagem.classList.add('show-help');
-                }
-            });
-        });
-    });
+console.log("page_update.js carregado e funções globais exportadas.");
